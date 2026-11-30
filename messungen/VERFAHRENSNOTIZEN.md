@@ -3,6 +3,16 @@
 Was beim Bauen schiefging, mit Datum. Nach demselben Prinzip wie das
 Ablehnungsregister: nicht stillschweigend korrigieren, sondern mitschreiben.
 
+## 2026-11-30 — Zweiundneunzigster Lauf: 40 Merge-Kandidaten (21 Fassung, 19 Werk, 0 kein_merge), Stichprobe 15/15 bestaetigt
+
+`kandidaten.py --saat 20261130 --aus-snapshot` lief fehlerfrei; beurteilter Stand weiterhin
+`snapshot-2026-07-27c`, `eintraege_gesamt: 22473`, 3.261 gefunden, 40 vorgelegt, 3.221 gekappt, 2.977 bereits
+beurteilt. Alle Kandidaten bis auf einen (4TU, Basis/.v1) trugen bereits eine deklarierte Werk-Relation.
+Entscheidung nach der etablierten Regel: gleiche finale Zenodo-/Mendeley-Seite = Fassung (21), verschiedene
+finale Ablagen oder Mendeley-Basis/.1 = Werk (19). figshare 7583228 (v1/v2/Basis) ueber die Versions-API
+(2845 vs 3177 Byte) als Werk. Stichprobe: fuenf HTTP-202-Eintraege (4 figshare, 1 Harvard Dataverse) ueber die
+oeffentlichen APIs mit Titel bestaetigt; 0 markiert. `pipeline/tests`: 100 Tests, alle bestanden.
+
 ## 2026-11-27 — Einundneunzigster Lauf: 40 Merge-Kandidaten (29 Fassung, 10 Werk, 1 kein_merge), figshare-Byte-Gleichheit als unzureichender Beleg fuer Fassungsidentitaet erkannt, erstes IEEE-DataPort-Paar mit wortgleicher Zugriffs-URL auf kein_merge entschieden
 
 Checkout stand `HEAD` detached exakt auf `origin/main` (60ad052, 90. Lauf) — vor dem ersten Kandidatenlauf
