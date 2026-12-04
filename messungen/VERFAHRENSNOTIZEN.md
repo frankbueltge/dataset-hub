@@ -3,6 +3,26 @@
 Was beim Bauen schiefging, mit Datum. Nach demselben Prinzip wie das
 Ablehnungsregister: nicht stillschweigend korrigieren, sondern mitschreiben.
 
+## 2026-12-04 — Zweiundneunzigster Lauf: 40 Merge-Kandidaten (20 Fassung, 20 Werk, 0 kein_merge), Mendeley-Basis-URL ohne Weiterleitung auf /1 nur als Werk gewertet, zwei Stichprobenfunde markiert
+
+`kandidaten.py --saat 20261204 --aus-snapshot` lief fehlerfrei; beurteilter Stand weiterhin
+`snapshot-2026-07-27c`, `eintraege_gesamt: 22473`. 3.261 Kandidaten gefunden, 40 vorgelegt, 3.221 gekappt,
+2.977 bereits beurteilte Paare uebersprungen.
+**Beurteilung nach den etablierten Regeln:** Zenodo-Paare mit gleicher finaler Seite und gleicher Bytegroesse = Fassung (20);
+unterschiedliche finale Seiten/Groessen (Konzept-/Versions-DOI) = Werk. Der FAA-Fund (.21347863) loest auf eine dritte,
+umbenannte Fassung (records/24525051) auf — Werk. figshare 7583228: API-Groessen v1 2.573, v2 2.905, Basis 2.903 Bytes — Werk.
+
+**Neu: Mendeley-Paare 7nbh3xww2z und 8vvb2s9y5c.** Die Basis-URL leitet hier nicht auf `/1` weiter (anders als in den
+Faellen seit dem 83. Lauf), sondern loest auf sich selbst auf; Groesse 106.916 gegen 106.942 Bytes fuer /1, Seitentitel nicht
+lesbar. Ohne gemeinsame finale Seite kein Beleg fuer dieselbe Fassung — nur Werk. Auffaellig: beide Datensaetze haben
+identische Groessen (106.916/106.942), vermutlich Seitengeruest dominiert den Inhalt; Byte-Vergleiche bei Mendeley sind daher schwach.
+
+**Stichprobe (15): 13 bestaetigt/unauffaellig, 2 markiert.** (1) Zenodo 10.5281/zenodo.21591463: Tombstone (HTTP 410), Grund nicht
+geprueft, da `belege.py` keinen Antworttext liefert. (2) figshare 33092930 ("Quality White Plastic Soft Closing Toilet Sest ..."):
+API 404 bei funktionierender API fuer Nachbarartikel — entfernt, Produktbeschreibung statt Forschungsdaten (vermutlich Spam).
+IEEE DataPort (HTTP 403, WAF) nicht pruefbar, nicht markiert. figshare-Seiten mit HTTP 202 nicht einzeln per API nachgeprueft ausser den
+beiden auffaelligen und Rugby/Erysiphaceae (beide bestaetigt).
+
 ## 2026-11-27 — Einundneunzigster Lauf: 40 Merge-Kandidaten (29 Fassung, 10 Werk, 1 kein_merge), figshare-Byte-Gleichheit als unzureichender Beleg fuer Fassungsidentitaet erkannt, erstes IEEE-DataPort-Paar mit wortgleicher Zugriffs-URL auf kein_merge entschieden
 
 Checkout stand `HEAD` detached exakt auf `origin/main` (60ad052, 90. Lauf) — vor dem ersten Kandidatenlauf
