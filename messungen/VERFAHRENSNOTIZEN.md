@@ -3,6 +3,18 @@
 Was beim Bauen schiefging, mit Datum. Nach demselben Prinzip wie das
 Ablehnungsregister: nicht stillschweigend korrigieren, sondern mitschreiben.
 
+## 2026-12-06 — Lauf ohne Urteil: zenodo.org aus der Sitzung nicht erreichbar, Belegabruf haengt, nichts beurteilt
+
+`kandidaten.py --saat 20261206 --aus-snapshot` erzeugte Kandidaten und Stichprobe (beurteilter Stand
+`snapshot-2026-07-27c`, 3.261 Kandidaten gefunden, 40 vorgelegt, 3.221 gekappt, 2.977 bereits beurteilte
+Paare uebersprungen, Stichprobe 15), kam danach aber im Belegabruf (`belege.py`) nicht zum Ende und wurde
+nach 30 Minuten vom Hintergrund-Limit beendet; `urteil/belege.jsonl` entstand nicht (die Datei wird erst am
+Ende geschrieben). Einzelprobe danach: `zenodo.org` (Landingpage und `/api/records/...`) laeuft in
+Timeout, `api.figshare.com` antwortet mit 200. Fast alle der 40 Kandidaten sind Zenodo-Paare; ohne
+Belege waere jedes Urteil geraten. **Nichts beurteilt, kein Journal-Eintrag, Stichprobe nicht gesichtet.**
+Die 40 Paare bleiben unbeurteilt und kommen im naechsten Lauf wieder. Vorschlag: `belege.py` sollte pro
+Host nach wiederholtem Timeout abbrechen und `belege.jsonl` inkrementell schreiben.
+
 ## 2026-11-27 — Einundneunzigster Lauf: 40 Merge-Kandidaten (29 Fassung, 10 Werk, 1 kein_merge), figshare-Byte-Gleichheit als unzureichender Beleg fuer Fassungsidentitaet erkannt, erstes IEEE-DataPort-Paar mit wortgleicher Zugriffs-URL auf kein_merge entschieden
 
 Checkout stand `HEAD` detached exakt auf `origin/main` (60ad052, 90. Lauf) — vor dem ersten Kandidatenlauf
