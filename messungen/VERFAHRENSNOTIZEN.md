@@ -3,6 +3,26 @@
 Was beim Bauen schiefging, mit Datum. Nach demselben Prinzip wie das
 Ablehnungsregister: nicht stillschweigend korrigieren, sondern mitschreiben.
 
+## 2026-12-12 — Zweiundneunzigster Lauf: 40 Merge-Kandidaten (21 Fassung, 17 Werk, 2 kein_merge), erstmals Zenodo-Geschwister ohne Konzept-DOI-Alias auf kein_merge, figshare-Titeldrift in der Stichprobe
+
+Checkout stand synchron mit `origin/main` (7350fb0). `kandidaten.py --aus-snapshot` lief fehlerfrei; beurteilter Stand
+weiterhin `snapshot-2026-07-27c` (`eintraege_gesamt: 22473`), 3.261 Kandidaten gefunden, 40 vorgelegt, 3.221 gekappt,
+2.977 bereits beurteilte Paare uebersprungen.
+
+Konzept-/Versions-Alias-Regel wie bisher: loesen zwei Zugriffswege auf dieselbe Seite (gleiche Bytegroesse) auf, Fassung;
+loesen sie auf verschiedene Zenodo-Seiten auf, Werk. **Neu:** die Paare `7361228`/`7361234` und `7361228`/`7361024`
+(Ecological Niche Models of 1508 European Species, Bove/Coro/Kesner-Reyes) sind drei eigenstaendige `/record/`-Seiten
+ohne Konzept-DOI-Alias und ohne belegte gemeinsame Konzept-ID; hier fehlt jede Grundlage fuer Werk -> kein_merge.
+Die figshare-Landingpages liefern weiter HTTP 202 ohne Inhalt; die Versions-API (`api.figshare.com/v2/articles/{id}/versions/{n}`)
+ersetzt sie wie bisher. Die Zenodo-API-Antwort (`/api/records/{id}`) liefert nur Titel, nicht die Dateiliste -
+fuer Eastgate Census (2022 vs. 2024) deshalb Werk nur ueber das Konzept-DOI-Muster, nicht ueber Dateivergleich.
+
+**Stichprobe (15): 15 bestaetigt, 0 markiert.** Ein figshare-Eintrag (Artikel 30203515) heisst in der API inzwischen
+'Spurious alignment ... non-robust methods ...' statt registriert 'Illusions of alignment ... fragile methods ...' -
+Umbenennung desselben Artikels, kein Befund. GBIF-Landingpage hinter Cloudflare (403), API bestaetigt den Titel.
+
+**Ergebnis:** 21 merge Fassung, 17 merge Werk, 2 kein_merge. `pipeline/tests`: bestanden.
+
 ## 2026-11-27 — Einundneunzigster Lauf: 40 Merge-Kandidaten (29 Fassung, 10 Werk, 1 kein_merge), figshare-Byte-Gleichheit als unzureichender Beleg fuer Fassungsidentitaet erkannt, erstes IEEE-DataPort-Paar mit wortgleicher Zugriffs-URL auf kein_merge entschieden
 
 Checkout stand `HEAD` detached exakt auf `origin/main` (60ad052, 90. Lauf) — vor dem ersten Kandidatenlauf
